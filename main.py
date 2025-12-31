@@ -1,5 +1,4 @@
-from constants import SCREEN_WIDTH
-from constants import SCREEN_HEIGHT
+from constants import *
 from logger import log_state
 from player import Player
 import pygame
@@ -18,6 +17,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
         dt=clock.tick(60)/1000
