@@ -33,7 +33,7 @@ def main():
                 return
         screen.fill("black")
         for object in updatable: object.update(dt)
-        destroyed=set()
+        destroyed_asteroids,destroyed_shots=set(),set( )
         for asteroid in asteroids: 
             if asteroid.collides_with(player):
                 log_event("player_hit")
@@ -41,10 +41,12 @@ def main():
                 sys.exit()
             for shot in shots:
                 if asteroid.collides_with(shot):
-                    destroyed.add(asteroid)
-                    destroyed.add(shot)
+                    log_event("asteroid_shot")
+                    destroyed_asteroids.add(asteroid)
+                    destroyed_shots.add(shot)
                     break
-        for destroy in destroyed: destroy.kill()
+        for destroy in destroyed_shots: destroy.kill()
+        for destroy in destroyed_asteroids: destroy.split()
         for object in drawable: object.draw(screen)
         pygame.display.flip()
         dt=clock.tick(60)/1000
